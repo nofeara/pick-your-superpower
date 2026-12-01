@@ -12,7 +12,7 @@
 </head>
 <body>
 <main>
-<header><div class="tag">A 2-minute icebreaker</div><h1>Pick your superpower.</h1><p class="sub">It’s one of those days. Plans go wrong. Your coffee goes cold. You get ONE power to help you through.</p></header>
+<header><div class="tag">Today’s Tuesday icebreaker</div><h1>Pick your superpower.</h1><p class="sub">It’s one of those days. Plans go wrong. Your coffee goes cold. You get ONE power to help you through.</p></header>
 <details class="instructions" open>
 <summary>How to play</summary>
 <ol>
@@ -20,7 +20,6 @@
 <li><strong>Reflect:</strong> Read the catch and think about the question. Try another power if you like.</li>
 <li><strong>Share:</strong> Click “I’ll share this one” to see your sharing prompts. Tell the group your choice and why, aloud or in meeting chat.</li>
 </ol>
-<p>Take about 2 minutes to choose. Keep it light—passing is welcome. The page doesn’t send your answer; you share it yourself.</p>
 </details>
 <section id="screen" aria-label="Superpower game"></section>
 <footer>No scores. No right answers. Just a little perspective.</footer>
@@ -43,9 +42,9 @@ const grid=el('div','cards');powers.forEach((p,i)=>{const b=btn('',()=>{chosen=i
 }else{
 const p=powers[chosen],panel=el('div','panel');const icon=el('span','big',p.emoji);icon.setAttribute('aria-hidden','true');panel.append(icon,el('h2','',p.name));
 if(stage==='reveal'){
-panel.append(el('p','',p.short));const c=el('div','catch');c.append(el('strong','','The catch…'),el('p','',p.catch));panel.append(c,el('p','question',p.question));const actions=el('div','actions');actions.append(btn('I’ll share this one',()=>{stage='finish';render();focusHeading()}),btn('Try another power',()=>{stage='pick';render()},'secondary'));panel.append(actions,el('p','small','Think for a moment. No personal story required.'));
+panel.append(el('p','',p.short));const c=el('div','catch');c.append(el('strong','','The catch…'),el('p','',p.catch));panel.append(c,el('p','question',p.question));const actions=el('div','actions');actions.append(btn('I’ll share this one',()=>{stage='finish';render();focusHeading()}),btn('Try another power',()=>{stage='pick';render()},'secondary'));panel.append(actions);
 }else{
-panel.append(el('p','tag','Your real-life version'),el('p','question',p.habit));const share=el('div','prompt');share.append(el('strong','','Your turn to share'),el('p','',`“I chose ${p.name} because ______.”`),el('p','',`“One small thing I can do without magic is ______.”`));panel.append(share,el('p','small','Share one sentence in the meeting chat, or say it aloud. Passing is welcome.'));
+panel.append(el('p','tag','Your real-life version'),el('p','question',p.habit));const share=el('div','prompt');share.append(el('strong','','Your turn to share'),el('p','','Tell us in your own words why you chose this power. If you’d like some guidance, pick a question:'),el('p','','• What made this power stand out to you?'),el('p','','• When would it be most useful in your day?'),el('p','','• Did the catch change how you felt about your choice?'));panel.append(share,el('p','small','Share aloud or in the meeting chat. You can follow a question above or take your answer in your own direction.'));
 if(initial!==chosen)panel.append(el('p','small',`Changed your mind from ${powers[initial].name}? Tell the group what changed it.`));
 const actions=el('div','actions');actions.append(btn('Play again',()=>{chosen=null;initial=null;stage='pick';render()},'secondary'));panel.append(actions);
 }screen.append(panel);
