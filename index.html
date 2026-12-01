@@ -8,6 +8,32 @@
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:#fff8ee;color:#29253d;font:18px/1.5 system-ui,-apple-system,sans-serif}main{max-width:850px;margin:auto;padding:42px 24px}header{text-align:center}.tag{font-size:14px;text-transform:uppercase;letter-spacing:.15em;color:#6c587e;font-weight:700}h1{font-size:clamp(36px,7vw,62px);line-height:1.08;letter-spacing:-.045em;margin:14px 0 18px}h2{font-size:clamp(26px,4vw,35px);line-height:1.2;margin:12px 0}p{margin:12px 0}.sub{color:#645d71;max-width:570px;margin:0 auto}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:30px 0 20px}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #6b42ce;outline-offset:5px}.card{color:inherit;border:2px solid #e1d8ec;border-radius:22px;background:#fff;padding:23px;text-align:left;transition:transform .15s,box-shadow .15s;min-height:180px}.card:hover{transform:translateY(-4px);box-shadow:0 9px 0 #e8def3}.card .emoji{display:block;font-size:36px;margin-bottom:9px}.card strong{display:block;font-size:23px}.card small{display:block;font-size:16px;color:#645d71;margin-top:5px}.note{text-align:center;font-size:15px;color:#645d71}.panel{background:#fff;border:2px solid #e1d8ec;border-radius:26px;padding:30px;margin-top:28px;text-align:center}.big{font-size:65px;display:block}.catch{background:#fff0cf;color:#5e431c;padding:18px;border-radius:16px;margin:22px 0}.question{font-size:23px;font-weight:650;line-height:1.4}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0 8px}.primary,.secondary{border:2px solid #6b42ce;border-radius:100px;padding:12px 22px;min-height:51px;font-weight:650}.primary{background:#6b42ce;color:#fff}.secondary{background:transparent;color:#5934ad}.primary:hover{background:#5430a5}.secondary:hover{background:#f2eaff}.prompt{padding:18px;border-radius:16px;background:#f2eaff;text-align:left;margin:22px 0;user-select:text}.prompt p{margin:8px 0}.small{font-size:15px;color:#645d71}footer{text-align:center;margin-top:28px;color:#645d71;font-size:14px}footer a{color:inherit}#screen{animation:arrive .2s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:520px){main{padding:26px 18px}.cards{gap:12px}.card{padding:16px;min-height:190px}.card strong{font-size:20px}.panel{padding:23px 18px}.card:hover{transform:none}.question{font-size:21px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .instructions{margin:25px 0 0;background:#f2eaff;border-radius:18px;padding:16px 20px;text-align:left;font-size:16px}.instructions summary{cursor:pointer;font-weight:700;min-height:30px}.instructions summary:focus-visible{outline:3px solid #6b42ce;outline-offset:4px}.instructions ol{padding-left:23px;margin:12px 0}.instructions li{margin:9px 0}.instructions p{font-size:14px;color:#645d71;margin-bottom:0}
+
+/* Small, silent power animations; all settle within four seconds. */
+.power-scene{position:relative;width:190px;height:112px;display:grid;place-items:center;margin:0 auto 8px;isolation:isolate;overflow:hidden;border-radius:24px;background:#f7f1ff}
+.power-scene .power-icon{position:relative;z-index:2;font-size:60px;line-height:1.2;display:block}
+.power-scene .particle{position:absolute;display:block;pointer-events:none}
+.power-scene .p0{left:27px;top:18px}.power-scene .p1{right:26px;top:30px}.power-scene .p2{left:45px;bottom:15px}
+.rewind .power-icon{animation:rewind-icon 1.1s ease-in-out 3}.rewind .particle{color:#9471cf;font-size:28px;animation:rewind-trail 1.1s ease-out 3}.rewind .p1{animation-delay:.15s}.rewind .p2{animation-delay:.3s}
+.pause{background:#edf7fa}.clock-face{width:68px;height:68px;border:4px solid #467d97;border-radius:50%;position:relative;background:#fff;box-shadow:0 0 0 7px #d5eaf0}
+.clock-face:before{content:'';position:absolute;left:28px;top:13px;width:4px;height:20px;border-radius:4px;background:#467d97;transform-origin:50% 18px;animation:clock-stop 3.5s ease-out both}
+.clock-face:after{content:'';position:absolute;left:28px;top:28px;width:18px;height:4px;border-radius:4px;background:#467d97}
+.pause .particle{font-size:22px;color:#467d97;animation:freeze-drift 3.5s ease-out both}.pause .p1{color:#427580}.pause .p2{font-size:18px}
+.peek .power-icon{animation:peek-float 1.1s ease-in-out 3}.peek:before{content:'';position:absolute;width:76px;height:76px;border-radius:50%;background:#dfceff;animation:crystal-glow 1.1s ease-in-out 3}
+.peek .particle{color:#8551b7;font-size:24px;animation:twinkle 1.1s ease-in-out 3}.peek .p1{animation-delay:.2s}.peek .p2{animation-delay:.4s}
+.backup{background:#fff3dd}.backup .power-icon{animation:call-wiggle .65s ease-in-out 4}.backup .particle{left:50%;top:50%;width:60px;height:60px;border:2px solid #d29138;border-radius:50%;transform:translate(-50%,-50%);opacity:0;animation:signal-out 1.2s ease-out 2}.backup .p1{animation-delay:.35s}.backup .p2{animation-delay:.7s}
+.card .emoji{width:max-content;transform-origin:center}
+.card:hover .emoji,.card:focus-visible .emoji{animation:card-pop .65s ease-in-out 2}
+@keyframes card-pop{0%,100%{transform:rotate(0) scale(1)}35%{transform:rotate(-12deg) scale(1.12)}65%{transform:rotate(8deg) scale(1.06)}}
+@keyframes rewind-icon{0%,100%{transform:translateX(0)}35%{transform:translateX(-12px) rotate(-12deg)}60%{transform:translateX(6px)}}
+@keyframes rewind-trail{0%,100%{opacity:.2;transform:translateX(8px)}50%{opacity:.9;transform:translateX(-10px)}}
+@keyframes clock-stop{0%{transform:rotate(0)}35%,100%{transform:rotate(540deg)}}
+@keyframes freeze-drift{0%{transform:translateY(-10px) rotate(-15deg)}35%,100%{transform:translateY(4px) rotate(10deg)}}
+@keyframes peek-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes crystal-glow{0%,100%{transform:scale(1);opacity:.5}50%{transform:scale(1.35);opacity:.9}}
+@keyframes twinkle{0%,100%{transform:scale(.7) rotate(0);opacity:.4}50%{transform:scale(1.2) rotate(30deg);opacity:1}}
+@keyframes call-wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}70%{transform:rotate(9deg)}}
+@keyframes signal-out{0%{transform:translate(-50%,-50%) scale(.6);opacity:.7}100%{transform:translate(-50%,-50%) scale(2.5);opacity:0}}
 </style>
 </head>
 <body>
@@ -36,11 +62,19 @@ let chosen=null,initial=null,stage='pick';const screen=document.getElementById('
 function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
 function btn(text,fn,cls='primary'){const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b}
 function focusHeading(){const h=screen.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function powerAnimation(index){
+const types=['rewind','pause','peek','backup'];
+const scene=el('div','power-scene '+types[index]);scene.setAttribute('aria-hidden','true');
+scene.append(index===1?el('span','clock-face'):el('span','power-icon',powers[index].emoji));
+const marks=[['‹','‹','‹'],['✦','❄','✦'],['✦','✧','✦'],['','','']][index];
+marks.forEach((mark,i)=>scene.append(el('span','particle p'+i,mark)));
+return scene;
+}
 function render(){screen.replaceChildren();
 if(stage==='pick'){
 const grid=el('div','cards');powers.forEach((p,i)=>{const b=btn('',()=>{chosen=i;if(initial===null)initial=i;stage='reveal';render();focusHeading()},'card');const emoji=el('span','emoji',p.emoji);emoji.setAttribute('aria-hidden','true');b.append(emoji,el('strong','',p.name),el('small','',p.short));grid.append(b)});screen.append(grid,el('p','note',initial===null?'Tap your power. There’s a catch…':'Pick again. You can explore every power.'));
 }else{
-const p=powers[chosen],panel=el('div','panel');const icon=el('span','big',p.emoji);icon.setAttribute('aria-hidden','true');panel.append(icon,el('h2','',p.name));
+const p=powers[chosen],panel=el('div','panel');panel.append(powerAnimation(chosen),el('h2','',p.name));
 if(stage==='reveal'){
 panel.append(el('p','',p.short));const c=el('div','catch');c.append(el('strong','','The catch…'),el('p','',p.catch));panel.append(c,el('p','question',p.question));const actions=el('div','actions');actions.append(btn('I’ll share this one',()=>{stage='finish';render();focusHeading()}),btn('Try another power',()=>{stage='pick';render()},'secondary'));panel.append(actions);
 }else{
