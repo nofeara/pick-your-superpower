@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A tiny, thoughtful icebreaker. Pick a superpower, discover the catch, and share your choice.">
+<title>Pick Your Superpower</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#fff8ee;color:#29253d;font:18px/1.5 system-ui,-apple-system,sans-serif}main{max-width:850px;margin:auto;padding:42px 24px}header{text-align:center}.tag{font-size:14px;text-transform:uppercase;letter-spacing:.15em;color:#6c587e;font-weight:700}h1{font-size:clamp(36px,7vw,62px);line-height:1.08;letter-spacing:-.045em;margin:14px 0 18px}h2{font-size:clamp(26px,4vw,35px);line-height:1.2;margin:12px 0}p{margin:12px 0}.sub{color:#645d71;max-width:570px;margin:0 auto}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:30px 0 20px}button{font:inherit;cursor:pointer;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid #6b42ce;outline-offset:5px}.card{color:inherit;border:2px solid #e1d8ec;border-radius:22px;background:#fff;padding:23px;text-align:left;transition:transform .15s,box-shadow .15s;min-height:180px}.card:hover{transform:translateY(-4px);box-shadow:0 9px 0 #e8def3}.card .emoji{display:block;font-size:36px;margin-bottom:9px}.card strong{display:block;font-size:23px}.card small{display:block;font-size:16px;color:#645d71;margin-top:5px}.note{text-align:center;font-size:15px;color:#645d71}.panel{background:#fff;border:2px solid #e1d8ec;border-radius:26px;padding:30px;margin-top:28px;text-align:center}.big{font-size:65px;display:block}.catch{background:#fff0cf;color:#5e431c;padding:18px;border-radius:16px;margin:22px 0}.question{font-size:23px;font-weight:650;line-height:1.4}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:24px 0 8px}.primary,.secondary{border:2px solid #6b42ce;border-radius:100px;padding:12px 22px;min-height:51px;font-weight:650}.primary{background:#6b42ce;color:#fff}.secondary{background:transparent;color:#5934ad}.primary:hover{background:#5430a5}.secondary:hover{background:#f2eaff}.prompt{padding:18px;border-radius:16px;background:#f2eaff;text-align:left;margin:22px 0;user-select:text}.prompt p{margin:8px 0}.small{font-size:15px;color:#645d71}footer{text-align:center;margin-top:28px;color:#645d71;font-size:14px}footer a{color:inherit}#screen{animation:arrive .2s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(max-width:520px){main{padding:26px 18px}.cards{gap:12px}.card{padding:16px;min-height:190px}.card strong{font-size:20px}.panel{padding:23px 18px}.card:hover{transform:none}.question{font-size:21px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.instructions{margin:25px 0 0;background:#f2eaff;border-radius:18px;padding:16px 20px;text-align:left;font-size:16px}.instructions summary{cursor:pointer;font-weight:700;min-height:30px}.instructions summary:focus-visible{outline:3px solid #6b42ce;outline-offset:4px}.instructions ol{padding-left:23px;margin:12px 0}.instructions li{margin:9px 0}.instructions p{font-size:14px;color:#645d71;margin-bottom:0}
+</style>
+</head>
+<body>
+<main>
+<header><div class="tag">A 2-minute icebreaker</div><h1>Pick your superpower.</h1><p class="sub">It’s one of those days. Plans go wrong. Your coffee goes cold. You get ONE power to help you through.</p></header>
+<details class="instructions" open>
+<summary>How to play</summary>
+<ol>
+<li><strong>Pick:</strong> Choose the power you’d want on a difficult day.</li>
+<li><strong>Reflect:</strong> Read the catch and think about the question. Try another power if you like.</li>
+<li><strong>Share:</strong> Click “I’ll share this one” to see your sharing prompts. Tell the group your choice and why, aloud or in meeting chat.</li>
+</ol>
+<p>Take about 2 minutes to choose. Keep it light—passing is welcome. The page doesn’t send your answer; you share it yourself.</p>
+</details>
+<section id="screen" aria-label="Superpower game"></section>
+<footer>No scores. No right answers. Just a little perspective.</footer>
+</main>
+<script>
+'use strict';
+const powers=[
+{emoji:'⏪',name:'The Rewind',short:'Redo one moment from today.',catch:'You can change what YOU do—but everyone else still makes their own choices.',question:'Would you use your redo to change the outcome, or change how you responded?',habit:'Pause before reacting.'},
+{emoji:'⏸️',name:'The Pause',short:'Stop the world for 10 quiet minutes.',catch:'You can rest or think—but you can’t get any work done while time is frozen.',question:'Would you find it easy to rest if it meant making zero progress for a moment?',habit:'Take a real break.'},
+{emoji:'🔮',name:'The Sneak Peek',short:'See how one challenge turns out.',catch:'You see the ending—but not the steps that get you there.',question:'If you knew it would work out, what would you do differently right now?',habit:'Take one step without knowing the whole path.'},
+{emoji:'📣',name:'The Backup Button',short:'Summon the perfect person to help.',catch:'They can stay for only 10 minutes—and they can guide you, but can’t do it for you.',question:'Would you ask for an answer, a plan, or a little encouragement?',habit:'Ask for the kind of help you actually need.'}
+];
+let chosen=null,initial=null,stage='pick';const screen=document.getElementById('screen');
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n}
+function btn(text,fn,cls='primary'){const b=el('button',cls,text);b.type='button';b.addEventListener('click',fn);return b}
+function focusHeading(){const h=screen.querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+function render(){screen.replaceChildren();
+if(stage==='pick'){
+const grid=el('div','cards');powers.forEach((p,i)=>{const b=btn('',()=>{chosen=i;if(initial===null)initial=i;stage='reveal';render();focusHeading()},'card');const emoji=el('span','emoji',p.emoji);emoji.setAttribute('aria-hidden','true');b.append(emoji,el('strong','',p.name),el('small','',p.short));grid.append(b)});screen.append(grid,el('p','note',initial===null?'Tap your power. There’s a catch…':'Pick again. You can explore every power.'));
+}else{
+const p=powers[chosen],panel=el('div','panel');const icon=el('span','big',p.emoji);icon.setAttribute('aria-hidden','true');panel.append(icon,el('h2','',p.name));
+if(stage==='reveal'){
+panel.append(el('p','',p.short));const c=el('div','catch');c.append(el('strong','','The catch…'),el('p','',p.catch));panel.append(c,el('p','question',p.question));const actions=el('div','actions');actions.append(btn('I’ll share this one',()=>{stage='finish';render();focusHeading()}),btn('Try another power',()=>{stage='pick';render()},'secondary'));panel.append(actions,el('p','small','Think for a moment. No personal story required.'));
+}else{
+panel.append(el('p','tag','Your real-life version'),el('p','question',p.habit));const share=el('div','prompt');share.append(el('strong','','Your turn to share'),el('p','',`“I chose ${p.name} because ______.”`),el('p','',`“One small thing I can do without magic is ______.”`));panel.append(share,el('p','small','Share one sentence in the meeting chat, or say it aloud. Passing is welcome.'));
+if(initial!==chosen)panel.append(el('p','small',`Changed your mind from ${powers[initial].name}? Tell the group what changed it.`));
+const actions=el('div','actions');actions.append(btn('Play again',()=>{chosen=null;initial=null;stage='pick';render()},'secondary'));panel.append(actions);
+}screen.append(panel);
+}}
+render();
+</script>
+</body>
+</html>
